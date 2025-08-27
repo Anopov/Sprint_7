@@ -5,8 +5,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.Map;
-
 
 public class CourierCreateTest {
 
@@ -21,7 +19,7 @@ public class CourierCreateTest {
         ValidatableResponse login = client.login(Credentials.from(courier));
         try {
             courierId = check.loggedInSuccessfully(login);
-        } catch (AssertionError e){
+        } catch (AssertionError e) {
             System.out.println("Ошибка при авторизации: " + e.getMessage());
         }
         if (courierId > 0) {
@@ -40,11 +38,10 @@ public class CourierCreateTest {
     @Test
     @DisplayName("Создание 2-х одинаковых курьеров")
     public void createTheSameCouriers() {
-        ValidatableResponse creationResponse = null;
-        for (int i = 0; i < 2; i++) {
-            creationResponse = client.create(courier);
-        }
-        check.creationFailedConflict(creationResponse);
+        ValidatableResponse creationResponse1 = client.create(courier);
+        check.createdSuccessfully(creationResponse1);
+        ValidatableResponse creationResponse2 = client.create(courier);
+        check.creationFailedConflict(creationResponse2);
     }
 
     @Test
@@ -60,14 +57,20 @@ public class CourierCreateTest {
     }
 
     @Test
-    @DisplayName("Создание курьера. Отсутствует обязательный параметр")
-    public void invalidRequestCreate() {
-        ValidatableResponse courierEmptyPassword = client.create(Map.of("login", courier.getLogin()));
-        String message = check.creationFailed(courierEmptyPassword);
+    @DisplayName("Создание курьера. Отсутствует логин")
+    public void emptyLogin() {
+        courier.setLogin(null);
+        ValidatableResponse courierEmptyLogin = client.create(courier);
+        String message = check.creationFailed(courierEmptyLogin);
         assert !message.isBlank();
+    }
 
-        ValidatableResponse courierEmptyLogin = client.create(Map.of("password", courier.getPassword()));
-        message = check.creationFailed(courierEmptyLogin);
+    @Test
+    @DisplayName("Создание курьера. Отсутствует пароль")
+    public void emptyPassword() {
+        courier.setPassword(null);
+        ValidatableResponse courierEmptyPassword = client.create(courier);
+        String message = check.creationFailed(courierEmptyPassword);
         assert !message.isBlank();
     }
 }

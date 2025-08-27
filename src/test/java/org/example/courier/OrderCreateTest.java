@@ -33,8 +33,9 @@ public class OrderCreateTest {
     //тестовые данные для атрибута color
     public static Stream<List<String>> colors() {
         return Stream.of(
-                Arrays.asList("GRAY", "YELLOW"),
-                Collections.singletonList("YELLOW"),
+                Arrays.asList("GREY", "BLACK"),
+                Collections.singletonList("GREY"),
+                Collections.singletonList("BLACK"),
                 Collections.emptyList()
         );
     }

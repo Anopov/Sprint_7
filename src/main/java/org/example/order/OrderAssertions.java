@@ -16,7 +16,7 @@ public class OrderAssertions {
                 .body("track", greaterThan(0))
                 .extract()
                 .path("track")
-        ;
+                ;
     }
 
     @Step("Заказ успешно отменен")
@@ -24,6 +24,6 @@ public class OrderAssertions {
         response.assertThat()
                 .statusCode(HTTP_OK)
                 .body("ok", is(true))
-                ;
+        ;
     }
 }
